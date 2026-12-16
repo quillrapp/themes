@@ -1826,8 +1826,6 @@ html[dir="rtl"] .wordmark {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 480px;
-  object-fit: cover;
   border-radius: var(--radius);
   background: var(--sand);
 }
@@ -1845,7 +1843,8 @@ html[dir="rtl"] .wordmark {
 }
 
 .entry-field-gallery .entry-field-media img {
-  max-height: 260px;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
 }
 
 .entry-field-prose {
