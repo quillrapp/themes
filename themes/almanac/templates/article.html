@@ -31,8 +31,9 @@
     {{end}}
 
     <div class="article-layout wrap">
-      <div class="article-body prose">
-        {{.BodyHTML}}
+      <div class="article-body">
+        <div class="prose">{{.BodyHTML}}</div>
+        {{with $.EntryFields}}{{template "entry-fields" .}}{{end}}
       </div>
       <aside class="article-aside">
         {{if .Tags}}

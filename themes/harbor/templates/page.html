@@ -5,6 +5,7 @@
   <article class="static-page wrap-narrow">
     <header class="static-head">
       <h1 class="static-title">{{.Title}}</h1>
+      {{if .Excerpt}}<p class="static-dek">{{.Excerpt}}</p>{{end}}
       <span class="rule rule-wide" aria-hidden="true"></span>
     </header>
     {{if .Image}}
@@ -14,6 +15,7 @@
     </figure>
     {{end}}
     <div class="prose static-body">{{.BodyHTML}}</div>
+    {{with $.EntryFields}}{{template "entry-fields" .}}{{end}}
   </article>
   {{end}}
 </main>

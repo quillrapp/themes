@@ -126,3 +126,31 @@
   <a class="btn" href="{{.Site.HomeURL}}">{{.UI.BackHome}}</a>
 </div>
 {{end}}
+
+{{define "entry-fields"}}
+<section class="entry-details" aria-labelledby="entry-details-heading">
+  <div class="entry-details-head">
+    <h2 id="entry-details-heading">{{.Heading}}</h2>
+    <span class="rule" aria-hidden="true"></span>
+  </div>
+  <dl class="entry-fields">
+    {{template "entry-field-list" .Fields}}
+  </dl>
+</section>
+{{end}}
+
+{{define "entry-field-list"}}
+{{range .}}
+<div class="entry-field entry-field-{{.Type}}{{if .Wide}} entry-field-wide{{end}}">
+  <dt>{{.Label}}</dt>
+  <dd>
+    {{if eq .Type "rich_text"}}<div class="prose entry-field-prose">{{.HTML}}</div>
+    {{else if eq .Type "media"}}{{if .Media}}{{with .Media}}<figure class="entry-field-media"><img src="{{.CardURL}}" alt="{{.Alt}}"{{if .Width}} width="{{.Width}}"{{end}}{{if .Height}} height="{{.Height}}"{{end}} loading="lazy" decoding="async">{{if or .Caption .Credit}}<figcaption>{{.Caption}}{{if .Credit}} <span class="credit">{{.Credit}}</span>{{end}}</figcaption>{{end}}</figure>{{end}}{{else}}<div class="entry-field-gallery">{{range .MediaList}}<figure class="entry-field-media"><img src="{{.CardURL}}" alt="{{.Alt}}" loading="lazy" decoding="async">{{if or .Caption .Credit}}<figcaption>{{.Caption}}{{if .Credit}} <span class="credit">{{.Credit}}</span>{{end}}</figcaption>{{end}}</figure>{{end}}</div>{{end}}
+    {{else if eq .Type "relation"}}{{range $i, $l := .Links}}{{if $i}}, {{end}}{{if $l.URL}}<a href="{{$l.URL}}">{{$l.Title}}</a>{{else}}{{$l.Title}}{{end}}{{end}}
+    {{else if eq .Type "repeater"}}<div class="entry-field-repeater">{{range .Items}}<div class="entry-field-item"><dl class="entry-fields">{{template "entry-field-list" .Fields}}</dl></div>{{end}}</div>
+    {{else if eq .Type "json"}}<pre class="entry-field-json">{{.Text}}</pre>
+    {{else}}{{.Text}}{{end}}
+  </dd>
+</div>
+{{end}}
+{{end}}
