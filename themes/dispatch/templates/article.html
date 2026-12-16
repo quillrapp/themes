@@ -1,0 +1,90 @@
+{{template "head" .}}
+{{template "site-header" .}}
+<main id="main" class="article-shell">
+  {{with .Entry}}
+  <article class="article">
+    <header class="article-head wrap-narrow">
+      {{if .SectionLabel}}<a class="kicker kicker-lg" href="{{.SectionURL}}">{{.SectionLabel}}</a>{{end}}
+      <h1 class="article-title">{{.Title}}</h1>
+      {{if .Excerpt}}<p class="article-dek">{{.Excerpt}}</p>{{end}}
+      <div class="article-meta">
+        {{with .Author}}
+        <a class="author-chip" href="{{.URL}}">
+          {{if .Avatar}}<img src="{{.Avatar.ThumbURL}}" alt="" width="44" height="44" loading="lazy">{{else}}<span class="avatar-fallback" aria-hidden="true">{{.Initial}}</span>{{end}}
+          <span class="author-chip-copy"><strong>{{.Name}}</strong>{{if .Role}}<small>{{.Role}}</small>{{end}}</span>
+        </a>
+        {{end}}
+        <div class="article-dates">
+          <time datetime="{{.PublishedISO}}">{{$.UI.Published}} {{.PublishedLabel}}</time>
+          {{if gt .ReadingMinutes 0}}<span>{{.ReadingMinutes}} {{$.UI.MinRead}}</span>{{end}}
+        </div>
+      </div>
+    </header>
+
+    {{if .Image}}
+    <figure class="article-hero wrap">
+      <img src="{{.Image.HeroURL}}" alt="{{.Image.Alt}}"{{if .Image.Width}} width="{{.Image.Width}}"{{end}}{{if .Image.Height}} height="{{.Image.Height}}"{{end}} fetchpriority="high" decoding="async">
+      {{if or .Image.Caption .Image.Credit}}
+      <figcaption>{{.Image.Caption}}{{if .Image.Credit}} <span class="credit">{{.Image.Credit}}</span>{{end}}</figcaption>
+      {{end}}
+    </figure>
+    {{end}}
+
+    <div class="article-layout wrap">
+      <div class="article-body prose">
+        {{.BodyHTML}}
+      </div>
+      <aside class="article-aside">
+        {{if .Tags}}
+        <div class="tag-box">
+          <h2>{{$.UI.Tags}}</h2>
+          <ul>
+            {{range .Tags}}<li><a href="{{.URL}}">#{{.Name}}</a></li>{{end}}
+          </ul>
+        </div>
+        {{end}}
+        {{if .SectionURL}}
+        <a class="btn btn-ghost btn-block" href="{{.SectionURL}}">{{$.UI.BackToSection}}</a>
+        {{end}}
+        {{if .Author}}
+        <div class="aside-author">
+          <h2>{{$.UI.By}}</h2>
+          <a class="aside-author-name" href="{{.Author.URL}}">{{.Author.Name}}</a>
+          {{if .Author.Role}}<p>{{.Author.Role}}</p>{{end}}
+        </div>
+        {{end}}
+      </aside>
+    </div>
+
+    {{with .Author}}
+    <footer class="article-foot wrap-narrow">
+      <div class="author-box">
+        {{if .Avatar}}<img class="author-box-avatar" src="{{.Avatar.CardURL}}" alt="" loading="lazy">{{else}}<span class="author-box-avatar avatar-fallback" aria-hidden="true">{{.Initial}}</span>{{end}}
+        <div class="author-box-copy">
+          <p class="kicker">{{$.UI.AuthorTitle}}</p>
+          <h2><a href="{{.URL}}">{{.Name}}</a></h2>
+          {{if .Role}}<p class="author-role">{{.Role}}</p>{{end}}
+          {{if .Bio}}<div class="author-bio">{{.Bio}}</div>{{end}}
+          <a class="text-link" href="{{.URL}}">{{$.UI.AuthorStories}}</a>
+        </div>
+      </div>
+    </footer>
+    {{end}}
+  </article>
+  {{end}}
+
+  {{if .Cards}}
+  <section class="related wrap" aria-labelledby="related-title">
+    <div class="section-head">
+      <h2 class="section-label" id="related-title">{{if .Entry.SectionLabel}}{{.UI.MoreIn}} {{.Entry.SectionLabel}}{{else}}{{.UI.Related}}{{end}}</h2>
+      <span class="rule" aria-hidden="true"></span>
+    </div>
+    <div class="card-grid card-grid-3">
+      {{range .Cards}}{{template "card" .}}{{end}}
+    </div>
+  </section>
+  {{end}}
+</main>
+{{template "site-footer" .}}
+</body>
+</html>

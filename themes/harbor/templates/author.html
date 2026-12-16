@@ -1,0 +1,39 @@
+{{template "head" .}}
+{{template "site-header" .}}
+<main id="main" class="wrap archive author-archive">
+  {{with .Author}}
+  <header class="author-head">
+    {{if .Avatar}}
+    <img class="author-portrait" src="{{.Avatar.CardURL}}" alt="{{.Avatar.Alt}}" loading="lazy">
+    {{else}}
+    <span class="author-portrait avatar-fallback" aria-hidden="true">{{.Initial}}</span>
+    {{end}}
+    <div class="author-head-copy">
+      <p class="kicker">{{$.UI.AuthorTitle}}</p>
+      <h1>{{.Name}}</h1>
+      {{if .Role}}<p class="author-role">{{.Role}}</p>{{end}}
+      {{if .Bio}}<div class="author-bio">{{.Bio}}</div>{{end}}
+    </div>
+  </header>
+  {{end}}
+
+  <div class="section-head">
+    <h2 class="section-label">{{.UI.AuthorStories}}</h2>
+    <span class="rule" aria-hidden="true"></span>
+  </div>
+  {{if .Empty}}
+    {{template "empty-state" .}}
+  {{else}}
+    <div class="card-grid card-grid-3">
+      {{range .Cards}}{{template "card" .}}{{end}}
+    </div>
+    {{if .NextURL}}
+    <div class="load-more">
+      <a class="btn btn-outline" href="{{.NextURL}}">{{.UI.LoadMore}}</a>
+    </div>
+    {{end}}
+  {{end}}
+</main>
+{{template "site-footer" .}}
+</body>
+</html>

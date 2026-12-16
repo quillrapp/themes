@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "themes": [
+    {
+      "slug": "harbor",
+      "name": "Harbor",
+      "version": "1.0.0",
+      "description": "A maritime-inspired newsroom theme with deep navy ink, brass accents and a classic front page.",
+      "author": "Quillr",
+      "license": "AGPL-3.0-only",
+      "path": "themes/harbor",
+      "preview": "preview.png",
+      "categories": [
+        "News",
+        "Magazine"
+      ],
+      "tags": [
+        "classic",
+        "serif",
+        "newsroom"
+      ],
+      "featured": true
+    },
+    {
+      "slug": "dispatch",
+      "name": "Dispatch",
+      "version": "1.0.0",
+      "description": "A fast, high-contrast wire theme for breaking news and busy desks.",
+      "author": "Quillr",
+      "license": "AGPL-3.0-only",
+      "path": "themes/dispatch",
+      "preview": "preview.png",
+      "categories": [
+        "News",
+        "Minimal"
+      ],
+      "tags": [
+        "modern",
+        "wire",
+        "fast"
+      ],
+      "featured": false
+    },
+    {
+      "slug": "almanac",
+      "name": "Almanac",
+      "version": "1.0.0",
+      "description": "Warm, long-form reading with earthy tones for features and lifestyle desks.",
+      "author": "Quillr",
+      "license": "AGPL-3.0-only",
+      "path": "themes/almanac",
+      "preview": "preview.png",
+      "categories": [
+        "Lifestyle",
+        "Magazine"
+      ],
+      "tags": [
+        "warm",
+        "longform",
+        "serif"
+      ],
+      "featured": false
+    }
+  ]
+}

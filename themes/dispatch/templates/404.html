@@ -1,0 +1,12 @@
+{{template "head" .}}
+{{template "site-header" .}}
+<main id="main" class="wrap not-found">
+  <p class="not-found-code" aria-hidden="true">404</p>
+  <p class="kicker">{{.UI.PageNotFound}}</p>
+  <h1>{{.UI.PageNotFound}}</h1>
+  <p>{{.UI.PageNotFoundText}}</p>
+  <a class="btn" href="{{.Site.HomeURL}}">{{.UI.BackHome}}</a>
+</main>
+{{template "site-footer" .}}
+</body>
+</html>

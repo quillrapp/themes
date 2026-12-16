@@ -1,0 +1,32 @@
+{
+  "name": "Almanac",
+  "slug": "almanac",
+  "version": "1.0.0",
+  "description": "Warm, long-form reading with earthy tones for features and lifestyle desks.",
+  "author": "Quillr",
+  "license": "AGPL-3.0-only",
+  "categories": [
+    "Lifestyle",
+    "Magazine"
+  ],
+  "tags": [
+    "warm",
+    "longform",
+    "serif"
+  ],
+  "preview": "preview.png",
+  "screenshots": [
+    "preview.png"
+  ],
+  "engine": ">=1.0.0",
+  "templates": [
+    "home.html",
+    "article.html",
+    "section.html",
+    "tag.html",
+    "author.html",
+    "search.html",
+    "page.html",
+    "404.html"
+  ]
+}

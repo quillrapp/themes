@@ -1,0 +1,36 @@
+{{template "head" .}}
+{{template "site-header" .}}
+<main id="main" class="wrap archive search-page">
+  <header class="archive-head search-head">
+    <p class="kicker">{{.UI.SearchTitle}}</p>
+    <h1>{{if .Query}}{{.UI.ResultsFor}} &ldquo;{{.Query}}&rdquo;{{else}}{{.UI.SearchTitle}}{{end}}</h1>
+    <form action="{{.Site.SearchURL}}" method="get" role="search" class="search-form search-form-lg">
+      <label class="sr-only" for="search-q">{{.UI.Search}}</label>
+      <input id="search-q" type="search" name="q" value="{{.Query}}" placeholder="{{.UI.SearchPlaceholder}}" autocomplete="off">
+      <button type="submit" class="btn">{{.UI.Search}}</button>
+    </form>
+  </header>
+
+  {{if .Empty}}
+    <div class="empty-state" role="status">
+      <h2>{{.EmptyTitle}}</h2>
+      {{if .EmptyText}}<p>{{.EmptyText}}</p>{{end}}
+    </div>
+  {{else if .Cards}}
+    <div class="card-grid card-grid-3">
+      {{range .Cards}}{{template "card" .}}{{end}}
+    </div>
+    {{if .NextURL}}
+    <div class="load-more">
+      <a class="btn btn-outline" href="{{.NextURL}}">{{.UI.LoadMore}}</a>
+    </div>
+    {{end}}
+  {{else}}
+    <div class="empty-state quiet" role="status">
+      <p>{{.UI.SearchHint}}</p>
+    </div>
+  {{end}}
+</main>
+{{template "site-footer" .}}
+</body>
+</html>

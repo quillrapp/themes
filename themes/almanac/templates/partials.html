@@ -1,0 +1,128 @@
+{{define "head"}}
+<!doctype html>
+<html lang="{{.Site.Lang}}" dir="{{.Site.Dir}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.Meta.Title}}</title>
+{{if .Meta.Description}}<meta name="description" content="{{.Meta.Description}}">{{end}}
+{{if .Meta.Robots}}<meta name="robots" content="{{.Meta.Robots}}">{{end}}
+{{if .Meta.Canonical}}<link rel="canonical" href="{{.Meta.Canonical}}">{{end}}
+<link rel="alternate" type="application/rss+xml" title="{{.Site.Name}} RSS" href="{{.Site.FeedURL}}">
+<meta property="og:site_name" content="{{.Meta.OGSiteName}}">
+<meta property="og:type" content="{{.Meta.OGType}}">
+<meta property="og:title" content="{{.Meta.OGTitle}}">
+{{if .Meta.OGDescription}}<meta property="og:description" content="{{.Meta.OGDescription}}">{{end}}
+{{if .Meta.OGURL}}<meta property="og:url" content="{{.Meta.OGURL}}">{{end}}
+{{if .Meta.OGImage}}<meta property="og:image" content="{{.Meta.OGImage}}">{{end}}
+{{if .Meta.Locale}}<meta property="og:locale" content="{{.Meta.Locale}}">{{end}}
+{{if .Meta.PublishedTime}}<meta property="article:published_time" content="{{.Meta.PublishedTime}}">{{end}}
+{{if .Meta.ModifiedTime}}<meta property="article:modified_time" content="{{.Meta.ModifiedTime}}">{{end}}
+{{if .Meta.Author}}<meta name="author" content="{{.Meta.Author}}">{{end}}
+<meta name="twitter:card" content="{{.Meta.TwitterCard}}">
+<meta name="twitter:title" content="{{.Meta.OGTitle}}">
+{{if .Meta.OGDescription}}<meta name="twitter:description" content="{{.Meta.OGDescription}}">{{end}}
+{{if .Meta.OGImage}}<meta name="twitter:image" content="{{.Meta.OGImage}}">{{end}}
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body class="{{.BodyClass}}{{if .Preview}} is-preview{{end}}">
+<a class="skip-link" href="#main">{{.UI.SkipToContent}}</a>
+{{if .Preview}}<div class="preview-banner" role="status">Draft preview. This is not public.</div>{{end}}
+{{end}}
+
+{{define "site-header"}}
+<header class="site-header">
+  <div class="wrap masthead">
+    <div class="masthead-side masthead-left">
+      {{if gt (len .Site.Locales) 1}}
+      <details class="pop lang-switch">
+        <summary aria-label="{{.UI.Languages}}"><span class="ui-label">{{.Site.Lang}}</span></summary>
+        <ul class="pop-panel" role="list">
+          {{range .Site.Locales}}<li><a href="{{.URL}}" hreflang="{{.Code}}" lang="{{.Code}}"{{if .Active}} class="is-active" aria-current="true"{{end}}>{{.Name}}</a></li>{{end}}
+        </ul>
+      </details>
+      {{end}}
+    </div>
+    <a class="wordmark" href="{{.Site.HomeURL}}">{{.Site.Name}}</a>
+    <div class="masthead-side masthead-right">
+      <details class="pop header-search">
+        <summary aria-label="{{.UI.Search}}"><span class="ui-label">{{.UI.Search}}</span></summary>
+        <div class="pop-panel search-panel">
+          <form action="{{.Site.SearchURL}}" method="get" role="search" class="search-form">
+            <label class="sr-only" for="header-q">{{.UI.Search}}</label>
+            <input id="header-q" type="search" name="q" placeholder="{{.UI.SearchPlaceholder}}" autocomplete="off">
+            <button type="submit" class="btn btn-sm">{{.UI.Search}}</button>
+          </form>
+        </div>
+      </details>
+      <a class="rss-link" href="{{.Site.FeedURL}}">{{.UI.RSS}}</a>
+    </div>
+  </div>
+  <nav class="wrap main-nav" aria-label="{{.UI.Menu}}">
+    <a class="nav-link nav-home{{if .IsHome}} is-active{{end}}" href="{{.Site.HomeURL}}"{{if .IsHome}} aria-current="page"{{end}}>{{.UI.Home}}</a>
+    {{range .Nav}}<a class="nav-link{{if .Active}} is-active{{end}}" href="{{.URL}}"{{if .Active}} aria-current="page"{{end}}>{{.Label}}</a>{{end}}
+    <a class="nav-link nav-search" href="{{.Site.SearchURL}}">{{.UI.Search}}</a>
+  </nav>
+</header>
+{{end}}
+
+{{define "site-footer"}}
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="wordmark wordmark-footer" href="{{.Site.HomeURL}}">{{.Site.Name}}</a>
+      <p>{{.UI.HomeTitle}}. {{.UI.PoweredBy}}.</p>
+    </div>
+    <nav class="footer-col" aria-label="{{.UI.SectionTitle}}">
+      <h2>{{.UI.SectionTitle}}</h2>
+      <ul>
+        <li><a href="{{.Site.HomeURL}}">{{.UI.Home}}</a></li>
+        {{range .Nav}}<li><a href="{{.URL}}">{{.Label}}</a></li>{{end}}
+      </ul>
+    </nav>
+    <div class="footer-col">
+      <h2>{{.UI.Search}}</h2>
+      <form action="{{.Site.SearchURL}}" method="get" role="search" class="search-form search-form-footer">
+        <label class="sr-only" for="footer-q">{{.UI.Search}}</label>
+        <input id="footer-q" type="search" name="q" placeholder="{{.UI.SearchPlaceholder}}" autocomplete="off">
+        <button type="submit" class="btn btn-sm">{{.UI.Search}}</button>
+      </form>
+      <p class="footer-rss"><a href="{{.Site.FeedURL}}">{{.UI.RSS}}</a></p>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>&copy; {{.Year}} {{.Site.Name}}</span>
+    <span>{{.UI.PoweredBy}}</span>
+  </div>
+</footer>
+{{end}}
+
+{{define "card"}}
+<article class="card">
+  {{if .Image}}
+  <a class="card-media" href="{{.URL}}" tabindex="-1" aria-hidden="true">
+    <img src="{{.Image.CardURL}}" alt="{{.Image.Alt}}"{{if .Image.Width}} width="{{.Image.Width}}"{{end}}{{if .Image.Height}} height="{{.Image.Height}}"{{end}} loading="lazy" decoding="async">
+  </a>
+  {{end}}
+  <div class="card-body">
+    {{if .SectionLabel}}<a class="kicker" href="{{.SectionURL}}">{{.SectionLabel}}</a>{{end}}
+    <h3 class="card-title"><a href="{{.URL}}">{{.Title}}</a></h3>
+    {{if .Excerpt}}<p class="card-excerpt">{{.Excerpt}}</p>{{end}}
+    <div class="card-meta">
+      {{if .Author}}<a class="byline" href="{{.Author.URL}}">{{.Author.Name}}</a>{{end}}
+      <time datetime="{{.PublishedISO}}">{{.PublishedLabel}}</time>
+      {{if .ReadingLabel}}<span>{{.ReadingLabel}}</span>{{end}}
+    </div>
+  </div>
+</article>
+{{end}}
+
+{{define "empty-state"}}
+<div class="empty-state" role="status">
+  <p class="empty-kicker">{{.SectionTitle}}</p>
+  <h2>{{.EmptyTitle}}</h2>
+  {{if .EmptyText}}<p>{{.EmptyText}}</p>{{end}}
+  <a class="btn" href="{{.Site.HomeURL}}">{{.UI.BackHome}}</a>
+</div>
+{{end}}

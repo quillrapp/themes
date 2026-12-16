@@ -1,0 +1,22 @@
+{{template "head" .}}
+{{template "site-header" .}}
+<main id="main" class="page-shell">
+  {{with .Page}}
+  <article class="static-page wrap-narrow">
+    <header class="static-head">
+      <h1 class="static-title">{{.Title}}</h1>
+      <span class="rule rule-wide" aria-hidden="true"></span>
+    </header>
+    {{if .Image}}
+    <figure class="static-hero">
+      <img src="{{.Image.HeroURL}}" alt="{{.Image.Alt}}"{{if .Image.Width}} width="{{.Image.Width}}"{{end}}{{if .Image.Height}} height="{{.Image.Height}}"{{end}} decoding="async">
+      {{if or .Image.Caption .Image.Credit}}<figcaption>{{.Image.Caption}}{{if .Image.Credit}} <span class="credit">{{.Image.Credit}}</span>{{end}}</figcaption>{{end}}
+    </figure>
+    {{end}}
+    <div class="prose static-body">{{.BodyHTML}}</div>
+  </article>
+  {{end}}
+</main>
+{{template "site-footer" .}}
+</body>
+</html>

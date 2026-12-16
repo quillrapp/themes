@@ -1,0 +1,32 @@
+{
+  "name": "Harbor",
+  "slug": "harbor",
+  "version": "1.0.0",
+  "description": "A maritime-inspired newsroom theme with deep navy ink, brass accents and a classic front page.",
+  "author": "Quillr",
+  "license": "AGPL-3.0-only",
+  "categories": [
+    "News",
+    "Magazine"
+  ],
+  "tags": [
+    "classic",
+    "serif",
+    "newsroom"
+  ],
+  "preview": "preview.png",
+  "screenshots": [
+    "preview.png"
+  ],
+  "engine": ">=1.0.0",
+  "templates": [
+    "home.html",
+    "article.html",
+    "section.html",
+    "tag.html",
+    "author.html",
+    "search.html",
+    "page.html",
+    "404.html"
+  ]
+}
